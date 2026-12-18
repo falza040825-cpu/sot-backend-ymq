@@ -1,0 +1,969 @@
+{
+  "info": {
+    "_postman_id": "a6f7b9e2-4c8d-4f10-9e3a-2b5c8d1f0a11",
+    "name": "YMQ Content Operations (StudioFlow) — Backend API v1",
+    "description": "Koleksi Postman lengkap untuk menguji seluruh endpoint Backend REST API Yayasan Motivator Qur'an Content Operations (StudioFlow).\n\nCara pakai:\n1. Pastikan backend berjalan di `http://localhost:4000` (`npm run dev`) dan DB sudah di-seed (`npm run db:seed`).\n2. Jalankan salah satu request di folder **02. Auth -> Login** — script test otomatis menyimpan JWT ke variabel koleksi `{{token}}`.\n3. Seluruh endpoint terproteksi otomatis memakai `Authorization: Bearer {{token}}`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:4000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "content_id",
+      "value": "cnt-01",
+      "type": "string"
+    },
+    {
+      "key": "asset_id",
+      "value": "ast-01",
+      "type": "string"
+    },
+    {
+      "key": "notification_id",
+      "value": "ntf-01",
+      "type": "string"
+    },
+    {
+      "key": "room_id",
+      "value": "umum-tim",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Health Check",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Memeriksa status server Express dan konektivitas pool MySQL (SELECT 1)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Auth (Invite-Only & JWT)",
+      "item": [
+        {
+          "name": "POST Login — Ketua Tim (Helza)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('token', res.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ketua@tim.com\",\n  \"password\": \"ketua123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "POST Login — Copywriter (Nadia Putri)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('token', res.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"copywriter@tim.com\",\n  \"password\": \"copy123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "POST Login — Talent (Didin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('token', res.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"talent@tim.com\",\n  \"password\": \"talent123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "POST Login — Editor (Raka Pratama)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('token', res.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"editor@tim.com\",\n  \"password\": \"editor123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "POST Login — Desain Grafis (Dimas Akbar)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('token', res.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"desain@tim.com\",\n  \"password\": \"desain123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "POST Activate Account (Invite-Only)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dinda@tim.com\",\n  \"full_name\": \"Dinda Ramadhani\",\n  \"password\": \"dindaPass123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/activate",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "activate"]
+            },
+            "description": "Mengaktifkan akun yang sebelumnya sudah diundang oleh Ketua Tim melalui POST /users/invite."
+          }
+        },
+        {
+          "name": "GET Current User (/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "POST Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Manajemen Tim / Users (Ketua Tim)",
+      "item": [
+        {
+          "name": "GET List Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "POST Invite User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && res.data.user_id) {",
+                  "  pm.collectionVariables.set('user_id', res.data.user_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dinda@tim.com\",\n  \"member_role\": \"Editor\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/invite",
+              "host": ["{{base_url}}"],
+              "path": ["users", "invite"]
+            }
+          }
+        },
+        {
+          "name": "PATCH Update User Role / Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"member_role\": \"Talent\",\n  \"account_status\": \"Aktif\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}"]
+            }
+          }
+        },
+        {
+          "name": "DELETE User (with Fallback Reassignment)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Workspace Options",
+      "item": [
+        {
+          "name": "GET Workspace Options",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/options",
+              "host": ["{{base_url}}"],
+              "path": ["options"]
+            }
+          }
+        },
+        {
+          "name": "POST Add Platform",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"option_label\": \"LinkedIn\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/options/platforms",
+              "host": ["{{base_url}}"],
+              "path": ["options", "platforms"]
+            }
+          }
+        },
+        {
+          "name": "POST Add Category",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"option_label\": \"Testimoni\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/options/categories",
+              "host": ["{{base_url}}"],
+              "path": ["options", "categories"]
+            }
+          }
+        },
+        {
+          "name": "POST Add Roster Person",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_key\": \"editor\",\n  \"option_label\": \"Fajar Nugraha\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/options/roster",
+              "host": ["{{base_url}}"],
+              "path": ["options", "roster"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Dashboard",
+      "item": [
+        {
+          "name": "GET Dashboard Overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dashboard/overview",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "overview"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. Contents / Kalender Konten",
+      "item": [
+        {
+          "name": "GET List Contents (with Optional Filters)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contents",
+              "host": ["{{base_url}}"],
+              "path": ["contents"],
+              "query": [
+                { "key": "month", "value": "2026-10", "disabled": true },
+                { "key": "platform", "value": "Instagram", "disabled": true },
+                { "key": "category", "value": "Edukasi", "disabled": true },
+                { "key": "status", "value": "Siap Edit", "disabled": true },
+                { "key": "search", "value": "tajwid", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Content Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contents/{{content_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["contents", "{{content_id}}"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Content (Ketua = Aktif / Anggota = Usulan)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && res.data.content_id) {",
+                  "  pm.collectionVariables.set('content_id', res.data.content_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Kajian Tafsir Surat Al-Kahfi\",\n  \"platform_name\": \"Instagram\",\n  \"category_name\": \"Edukasi\",\n  \"prod_date\": \"2026-10-20\",\n  \"pub_date\": \"2026-10-25\",\n  \"deadline_date\": \"2026-10-24\",\n  \"priority_level\": \"Tinggi\",\n  \"brief_arahan\": \"Buat reels 60 detik dengan hook pertanyaan refleksi Jumat.\",\n  \"inspiration_url\": \"https://www.instagram.com/reel/ref-alkahfi\",\n  \"assigned_team\": {\n    \"copywriter\":   { \"is_enabled\": true,  \"assignee_name\": \"Nadia Putri\" },\n    \"talent\":       { \"is_enabled\": true,  \"assignee_name\": \"Didin\" },\n    \"editor\":       { \"is_enabled\": true,  \"assignee_name\": \"Raka Pratama\" },\n    \"desainGrafis\": { \"is_enabled\": false, \"assignee_name\": \"\" }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/contents",
+              "host": ["{{base_url}}"],
+              "path": ["contents"]
+            }
+          }
+        },
+        {
+          "name": "PATCH Update Content Metadata (Ketua Tim)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Kajian Tafsir Surat Al-Kahfi (Edisi Jumat)\",\n  \"priority_level\": \"Tinggi\",\n  \"is_overdue\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/contents/{{content_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["contents", "{{content_id}}"]
+            }
+          }
+        },
+        {
+          "name": "POST Approve Proposal (Ketua Tim)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contents/{{content_id}}/proposal/approve",
+              "host": ["{{base_url}}"],
+              "path": ["contents", "{{content_id}}", "proposal", "approve"]
+            }
+          }
+        },
+        {
+          "name": "POST Reject Proposal (Ketua Tim)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revision_note\": \"Pertajam sudut pandang dakwah dan tambahkan dalil singkat.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/contents/{{content_id}}/proposal/reject",
+              "host": ["{{base_url}}"],
+              "path": ["contents", "{{content_id}}", "proposal", "reject"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Content (Ketua Tim)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contents/{{content_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["contents", "{{content_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "07. Pipeline / Alur Produksi 5-Peran",
+      "item": [
+        {
+          "name": "GET Pipeline Board (8 Kolom Ketua / 4 Kolom Anggota)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pipeline/board",
+              "host": ["{{base_url}}"],
+              "path": ["pipeline", "board"],
+              "query": [
+                { "key": "platform", "value": "Instagram", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Submit Work — Estafet 2-Tahap (Copywriter -> Editor Dinda)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_key\": \"copywriter\",\n  \"script_text\": \"Hook: Jangan tunggu sempat untuk membuka Al-Qur'an...\",\n  \"caption_text\": \"Luangkan 5 menit hari ini. #YMQ\",\n  \"target_mode\": \"direct\",\n  \"direct_target_key\": \"editor\",\n  \"direct_target_assignee\": \"Dinda\",\n  \"urgency_level\": \"Penting\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pipeline/{{content_id}}/submit",
+              "host": ["{{base_url}}"],
+              "path": ["pipeline", "{{content_id}}", "submit"]
+            }
+          }
+        },
+        {
+          "name": "POST Submit Work — Wajib ACC Ketua (Talent / Editor / Desain)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_key\": \"talent\",\n  \"asset_ids\": [],\n  \"link_url\": \"https://drive.google.com/drive/folders/raw-event-01\",\n  \"target_mode\": \"ketua\",\n  \"urgency_level\": \"Sedang\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pipeline/{{content_id}}/submit",
+              "host": ["{{base_url}}"],
+              "path": ["pipeline", "{{content_id}}", "submit"]
+            }
+          }
+        },
+        {
+          "name": "POST Approve Stage — ACC Satuan (Ketua Tim)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_key\": \"copywriter\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pipeline/{{content_id}}/approve",
+              "host": ["{{base_url}}"],
+              "path": ["pipeline", "{{content_id}}", "approve"]
+            },
+            "description": "role_key: copywriter | talent | editor | desainGrafis | review"
+          }
+        },
+        {
+          "name": "POST Batch Approve — ACC Massal Per Kolom (Ketua Tim)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stage_id\": \"copywriter\",\n  \"content_ids\": [\"cnt-02\", \"cnt-03\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pipeline/batch-approve",
+              "host": ["{{base_url}}"],
+              "path": ["pipeline", "batch-approve"]
+            }
+          }
+        },
+        {
+          "name": "POST Revise Stage + Auto Recall Downstream (Ketua Tim)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_key\": \"copywriter\",\n  \"revision_note\": \"Perbaiki hook 3 detik pertama agar lebih emosional.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pipeline/{{content_id}}/revise",
+              "host": ["{{base_url}}"],
+              "path": ["pipeline", "{{content_id}}", "revise"]
+            }
+          }
+        },
+        {
+          "name": "POST Undo ACC — Kembalikan Alur (Ketua Tim)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pipeline/{{content_id}}/undo",
+              "host": ["{{base_url}}"],
+              "path": ["pipeline", "{{content_id}}", "undo"]
+            }
+          }
+        },
+        {
+          "name": "POST Publish Content — Siap Tayang -> Dipublikasikan (Ketua Tim)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"live_post_url\": \"https://www.instagram.com/reel/ymq-live-123/\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pipeline/{{content_id}}/publish",
+              "host": ["{{base_url}}"],
+              "path": ["pipeline", "{{content_id}}", "publish"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "08. Media Assets (Multi-File)",
+      "item": [
+        {
+          "name": "GET List Media Assets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/assets",
+              "host": ["{{base_url}}"],
+              "path": ["assets"],
+              "query": [
+                { "key": "category", "value": "Video", "disabled": true },
+                { "key": "search", "value": "tajwid", "disabled": true },
+                { "key": "approved_only", "value": "true", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Upload Multi-File Assets (Multipart)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && Array.isArray(res.data.uploaded) && res.data.uploaded.length > 0) {",
+                  "  pm.collectionVariables.set('asset_id', res.data.uploaded[0].asset_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files[]",
+                  "type": "file",
+                  "src": [],
+                  "description": "Pilih 1 atau banyak file sekaligus (.mp4, .mov, .webm, .jpg, .png, .webp, .psd, .ai, .mp3, .wav, .m4a, .pdf, .docx)"
+                },
+                {
+                  "key": "content_id",
+                  "value": "{{content_id}}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "role_key",
+                  "value": "direct",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "project_title",
+                  "value": "Upload Aset Langsung",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/assets/upload",
+              "host": ["{{base_url}}"],
+              "path": ["assets", "upload"]
+            }
+          }
+        },
+        {
+          "name": "GET Download / Preview Asset",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/assets/{{asset_id}}/download",
+              "host": ["{{base_url}}"],
+              "path": ["assets", "{{asset_id}}", "download"],
+              "query": [
+                { "key": "download", "value": "1", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE Asset (Ketua Tim / Pengunggah Asli)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/assets/{{asset_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["assets", "{{asset_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "09. Notifications",
+      "item": [
+        {
+          "name": "GET Notifications (Filtered by Role / User)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["notifications"]
+            }
+          }
+        },
+        {
+          "name": "PATCH Mark Single Notification Read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/{{notification_id}}/read",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "{{notification_id}}", "read"]
+            }
+          }
+        },
+        {
+          "name": "PATCH Mark All Notifications Read",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/read-all",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "read-all"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Diskusi Tim (Chat)",
+      "item": [
+        {
+          "name": "GET Chat Rooms (Channels, Groups, DM Contacts + Unread)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/chat/rooms",
+              "host": ["{{base_url}}"],
+              "path": ["chat", "rooms"]
+            }
+          }
+        },
+        {
+          "name": "POST Create Custom Group",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && res.data.room && res.data.room.room_id) {",
+                  "  pm.collectionVariables.set('room_id', res.data.room.room_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"room_name\": \"Tim Dokumentasi Event Akbar\",\n  \"room_description\": \"Koordinasi liputan kajian akbar YMQ\",\n  \"member_emails\": [\"talent@tim.com\", \"editor@tim.com\", \"desain@tim.com\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/chat/groups",
+              "host": ["{{base_url}}"],
+              "path": ["chat", "groups"]
+            }
+          }
+        },
+        {
+          "name": "POST Open or Create DM 1-on-1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.success && res.data && res.data.room && res.data.room.room_id) {",
+                  "  pm.collectionVariables.set('room_id', res.data.room.room_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"partner_email\": \"talent@tim.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/chat/dm",
+              "host": ["{{base_url}}"],
+              "path": ["chat", "dm"]
+            }
+          }
+        },
+        {
+          "name": "GET Room Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/chat/rooms/{{room_id}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["chat", "rooms", "{{room_id}}", "messages"]
+            }
+          }
+        },
+        {
+          "name": "POST Send Message to Room",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body_text\": \"Halo tim, raw footage untuk jadwal minggu ini sudah aman?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/chat/rooms/{{room_id}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["chat", "rooms", "{{room_id}}", "messages"]
+            }
+          }
+        },
+        {
+          "name": "POST Mark Room as Read",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/chat/rooms/{{room_id}}/read",
+              "host": ["{{base_url}}"],
+              "path": ["chat", "rooms", "{{room_id}}", "read"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Reports & Evaluasi (Ketua Tim)",
+      "item": [
+        {
+          "name": "GET Reports Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reports/summary?period=Okt 2026",
+              "host": ["{{base_url}}"],
+              "path": ["reports", "summary"],
+              "query": [
+                { "key": "period", "value": "Okt 2026" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+

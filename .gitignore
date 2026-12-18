@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Environment variables (NEVER commit real credentials or secrets)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Uploaded local media files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
