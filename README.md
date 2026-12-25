@@ -64,3 +64,4 @@ npm run dev
 | Talent | `talent@tim.com` | `talent123` |
 | Editor | `editor@tim.com` | `editor123` |
 | Desain Grafis | `desain@tim.com` | `desain123` |
+
